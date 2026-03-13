@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HA Pro | Employee Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">HA<span>PRO</span></div>
+            <nav>
+                <div class="nav-item active"><i class="fas fa-chart-pie"></i> Dashboard</div>
+                <div class="nav-item"><i class="fas fa-users"></i> Employees</div>
+                <div class="nav-item"><i class="fas fa-clock"></i> Attendance</div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Dashboard Overview</h1>
+                <button class="btn-add" id="openModalBtn"><i class="fas fa-plus"></i> Add Employee</button>
+            </header>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Staff</h3>
+                    <p id="totalCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Now</h3>
+                    <p id="activeCount" class="text-green">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>On Leave</h3>
+                    <p id="leaveCount" class="text-orange">0</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="empTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add Employee</h2>
+            <form id="empForm">
+                <input type="hidden" id="editIndex">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="empName" placeholder="e.g. Sameer Khan" required>
+                </div>
+                <div class="input-group">
+                    <label>Designation</label>
+                    <input type="text" id="empRole" placeholder="e.g. Web Developer" required>
+                </div>
+                <div class="input-group">
+                    <label>Current Status</label>
+                    <select id="empStatus">
+                        <option value="Active">Active</option>
+                        <option value="On Leave">On Leave</option>
+                    </select>
+                </div>
+                <div class="modal-btns">
+                    <button type="button" class="btn-cancel" id="closeModalBtn">Cancel</button>
+                    <button type="submit" class="btn-save">Save Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
